@@ -1,0 +1,171 @@
+// Every word on the page lives here. Edit this file, not the components.
+const repo = "https://github.com/narasimhasn06/servicedesk";
+const caseStudy = (file: string) => `${repo}/blob/main/${file}`;
+
+export const site = {
+  name: "Narasimha Murthy SN",
+  role: "AI Generalist & Automation Developer",
+  url: "https://YOUR-PROJECT.vercel.app", // set after Step 7
+  headline:
+    "I help small businesses stop copy-pasting: forms, CRM, database and AI connected with n8n and .NET.",
+  offer:
+    "I connect your tools with n8n, build the APIs behind them in .NET, and add AI only where it saves real time, with clear limits on what data it sees.",
+  bookingUrl: "https://cal.com/narasimha-murthy-sn/intro-call",
+  email: "narasimha.automation@outlook.com",
+  github: "https://github.com/narasimhasn06",
+  linkedin: "https://www.linkedin.com/in/narasimha-murthy-s-n-06b63520",
+  repo,
+  apiDocs: "https://servicedesk-api-tpzr.onrender.com/scalar",
+  proofPoints: [
+    "Live API with 24 documented endpoints",
+    "47 automated tests on every push",
+    "4 case studies with measured results",
+  ],
+  principles: [
+    {
+      title: "Fixed scope, fixed price",
+      text: "We agree what done means and the price before I start, so there are no surprise hours.",
+    },
+    {
+      title: "AI with clear limits",
+      text: "You get a one-page spec: what data the AI sees, what it may output, and what happens when it fails.",
+    },
+    {
+      title: "Yours to keep",
+      text: "Code, workflows and docs live in your accounts, with tests and a handover call.",
+    },
+  ],
+};
+
+export type Service = { title: string; pitch: string; examples: string[]; caseId: string };
+
+export const services: Service[] = [
+  {
+    title: "Workflow automation",
+    pitch:
+      "I connect your forms, email, CRM, spreadsheets and databases with n8n so leads, bookings and reports move automatically, with error alerts so nothing fails silently.",
+    examples: [
+      "Website form → CRM sheet → instant reply email",
+      "Owner alerts on Telegram",
+      "Daily summary report by email",
+    ],
+    caseId: "automation",
+  },
+  {
+    title: ".NET development",
+    pitch:
+      "I build and extend ASP.NET Core Web APIs and internal business apps: clean structure, documented endpoints, authentication, and deployment you can hand to any developer.",
+    examples: [
+      "REST APIs with docs, auth and tests",
+      "Internal business apps and admin tools",
+      "Docker deploys with CI on every push",
+    ],
+    caseId: "api",
+  },
+  {
+    title: "Database & API work",
+    pitch:
+      "I fix broken integrations, speed up slow SQL queries, and connect your app to services like payment gateways, CRMs and messaging APIs.",
+    examples: [
+      "Payment gateway webhooks (Razorpay)",
+      "Slow SQL queries made fast",
+      "Broken integrations found and fixed",
+    ],
+    caseId: "payments",
+  },
+  {
+    title: "AI integration",
+    pitch:
+      "I add one focused AI feature to your existing app, with clear limits on what data the AI can see, a fixed output format, and a fallback when it fails.",
+    examples: [
+      "Lead or ticket triage with a fixed output format",
+      "Contact details masked before the AI sees text",
+      "Measured accuracy and a human fallback",
+    ],
+    caseId: "ai",
+  },
+];
+
+export type CaseStudy = {
+  id: string;
+  service: string;
+  title: string;
+  problem: string;
+  results: { value: string; label: string }[];
+  stack: string[];
+  link: string;
+  loomId?: string;
+  image?: { src: string; width: number; height: number; alt: string };
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "automation",
+    service: "Workflow automation",
+    title: "From website form to CRM, with no copy-paste",
+    problem: "Enquiries were copied into a spreadsheet by hand, and replies took hours.",
+    results: [
+      { value: "< 1 min", label: "first reply to a new enquiry" },
+      { value: "0", label: "leads copied into the CRM by hand" },
+      { value: "Seconds", label: "until the owner gets a Telegram alert" },
+    ],
+    stack: ["n8n", "Gmail", "Telegram", "Google Sheets", "ASP.NET Core"],
+    link: caseStudy("docs/case-studies/02-lead-automation.md"),
+    loomId: "3dd8788069004ab7909ea9e9407cc0e3",
+  },
+  {
+    id: "api",
+    service: ".NET development",
+    title: "A documented, tested backend, live with Docker",
+    problem: "Lead and booking data lived in one spreadsheet that no other tool could use.",
+    results: [
+      { value: "24", label: "documented endpoints, live" },
+      { value: "47", label: "automated tests on every push" },
+      { value: "Auto", label: "deploy on every push (Docker → Render)" },
+    ],
+    stack: [".NET 10", "ASP.NET Core", "EF Core", "PostgreSQL", "Docker", "GitHub Actions"],
+    link: caseStudy("docs/case-studies/01-servicedesk-api.md"),
+    loomId: "e965400f6e964281bf17b47d6e8a5820",
+  },
+  {
+    id: "payments",
+    service: "Database & API work",
+    title: "Payments that can't be faked or counted twice",
+    problem:
+      "Payments were matched to bookings by hand, and the dashboard query slowed down as data grew.",
+    results: [
+      { value: "Seconds", label: "from test payment to booking marked Paid" },
+      { value: "0", label: "forged or repeated webhooks accepted" },
+      { value: "5×", label: "faster dashboard query (70 → 14 ms)" },
+    ],
+    stack: ["Razorpay", "Webhooks", "HMAC-SHA256", "PostgreSQL", "Dapper"],
+    link: caseStudy("docs/case-studies/03-payment-webhook.md"),
+    loomId: "4fb56abe17c74f64b2d7421565192011",
+    image: {
+      src: "/work/booking-paid.png",
+      width: 2490,
+      height: 1198,
+      alt: "Booking marked Paid after a Razorpay test payment",
+    },
+  },
+  {
+    id: "ai",
+    service: "AI integration",
+    title: "AI lead triage a small business can trust",
+    problem: "The owner read every enquiry to decide which one to answer first.",
+    results: [
+      { value: "20/20", label: "correct priority on a hand-labelled test set" },
+      { value: "0", label: "prompt-injection attempts obeyed" },
+      { value: "0", label: "phone numbers or emails sent to the AI" },
+    ],
+    stack: ["Microsoft.Extensions.AI", "Gemini", "n8n", "PII masking"],
+    link: caseStudy("docs/case-studies/04-ai-lead-triage.md"),
+    loomId: "7b8b86872c714b698a29a50ed46adb8f",
+    image: {
+      src: "/work/hot-lead-alert.png",
+      width: 655,
+      height: 248,
+      alt: "Telegram alert for a hot lead with AI summary and draft reply",
+    },
+  },
+];
