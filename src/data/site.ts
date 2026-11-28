@@ -5,7 +5,7 @@ const caseStudy = (file: string) => `${repo}/blob/main/${file}`;
 export const site = {
   name: "Narasimha Murthy SN",
   role: "AI Generalist & Automation Developer",
-  url: "https://YOUR-PROJECT.vercel.app", // set after Step 7
+  url: "https://narasimha-automation.vercel.app", // set after Step 7
   headline:
     "I help small businesses stop copy-pasting: forms, CRM, database and AI connected with n8n and .NET.",
   offer:
