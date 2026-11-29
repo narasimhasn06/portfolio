@@ -35,6 +35,13 @@ export const site = {
       text: "Code, workflows and docs live in your accounts, with tests and a handover call.",
     },
   ],
+  testimonial: {
+    quote:
+      "His ability to untangle complex requirements and turn them into structured, reliable workflows stood out every day. He approaches technical challenges with a practical mindset—always looking at how systems, APIs, and processes connect end-to-end rather than just fixing surface-level issues.",
+    name: "Shanth Kumar Sampath",
+    role: "AI-Driven Dev & Automation Lead · reported to Narasimha at Skycliff IT",
+    source: "Recommendation on LinkedIn",
+  },
 };
 
 export type Service = { title: string; pitch: string; examples: string[]; caseId: string };

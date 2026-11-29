@@ -158,6 +158,20 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <figure className="mt-10 rounded-xl border-l-4 border-sky-700 bg-slate-50 p-6 sm:p-8">
+            <blockquote className="text-lg text-slate-800">
+              <p>&ldquo;{site.testimonial.quote}&rdquo;</p>
+            </blockquote>
+            <figcaption className="mt-4 text-sm text-slate-600">
+              <span className="font-semibold text-slate-900">{site.testimonial.name}</span>
+              {", "}
+              {site.testimonial.role}
+              {" · "}
+              <a href={site.linkedin} {...newTab} className="text-sky-700 hover:underline">
+                {site.testimonial.source}
+              </a>
+            </figcaption>
+          </figure>
         </section>
 
         {/* Contact */}
