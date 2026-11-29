@@ -9,7 +9,7 @@ export const site = {
   headline:
     "I help small businesses stop copy-pasting: forms, CRM, database and AI connected with n8n and .NET.",
   offer:
-    "I connect your tools with n8n, build the APIs behind them in .NET, and add AI only where it saves real time, with clear limits on what data it sees.",
+    "For 25 years I've built the software behind business workflows. Today I connect your tools with n8n, build the APIs behind them in .NET, and add AI only where it saves real time, with clear limits on what data it sees.",
   bookingUrl: "https://cal.com/narasimha-murthy-sn/intro-call",
   email: "narasimha.automation@outlook.com",
   github: "https://github.com/narasimhasn06",
@@ -17,6 +17,7 @@ export const site = {
   repo,
   apiDocs: "https://servicedesk-api-tpzr.onrender.com/scalar",
   proofPoints: [
+    "25 years building business software",
     "Live API with 24 documented endpoints",
     "47 automated tests on every push",
     "4 case studies with measured results",
@@ -35,6 +36,21 @@ export const site = {
       text: "Code, workflows and docs live in your accounts, with tests and a handover call.",
     },
   ],
+  experience: [
+    {
+      title: "Enterprise workflows",
+      text: "Approval workflows (leave, travel, exit, recruitment, quotations) for Honeywell, HP and Hindustan Lever.",
+    },
+    {
+      title: "Payments & integrations",
+      text: "Payment gateways since 2004 (ICICI, PayPal, VeriSign, Razorpay), plus SAP and PeopleSoft data interfaces.",
+    },
+    {
+      title: "US healthcare",
+      text: "EHR, revenue cycle, telemedicine and EDI X12 claims (837, 999, 270/271) with Navicure and Waystar.",
+    },
+  ],
+  credentials: "Microsoft Certified Professional · Lean Six Sigma Green Belt",
   testimonial: {
     quote:
       "His ability to untangle complex requirements and turn them into structured, reliable workflows stood out every day. He approaches technical challenges with a practical mindset—always looking at how systems, APIs, and processes connect end-to-end rather than just fixing surface-level issues.",

@@ -140,6 +140,29 @@ export default function Home() {
           </p>
         </section>
 
+        {/* Experience */}
+        <section id="experience" className="scroll-mt-20 py-12">
+          <h2 className="text-2xl font-bold sm:text-3xl">25 years of business software</h2>
+          <p className="mt-2 max-w-2xl text-slate-600">
+            The demo above is new; the experience behind it is not.
+          </p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {site.experience.map((e) => (
+              <div key={e.title} className="rounded-xl border border-slate-200 p-6">
+                <h3 className="font-semibold">{e.title}</h3>
+                <p className="mt-2 text-slate-600">{e.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-slate-600">
+            {site.credentials}
+            {" · "}
+            <a href={site.linkedin} {...newTab} className="font-medium text-sky-700 hover:underline">
+              Full history on LinkedIn →
+            </a>
+          </p>
+        </section>
+
         {/* How I work */}
         <section className="py-12">
           <h2 className="text-2xl font-bold sm:text-3xl">How I work</h2>
