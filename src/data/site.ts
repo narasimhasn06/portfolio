@@ -13,7 +13,7 @@ export const site = {
   bookingUrl: "https://cal.com/narasimha-murthy-sn/intro-call",
   email: "narasimha.automation@outlook.com",
   github: "https://github.com/narasimhasn06",
-  linkedin: "https://www.linkedin.com/in/narasimha-murthy-s-n-06b63520",
+  linkedin: "https://www.linkedin.com/in/narasimha-murthy-sn",
   repo,
   apiDocs: "https://servicedesk-api-tpzr.onrender.com/scalar",
   proofPoints: [
