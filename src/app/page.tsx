@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site, services, caseStudies } from "@/data/site";
+import LoomPlayer from "@/components/LoomPlayer";
 
 const button = "inline-block rounded-md px-5 py-3 font-medium";
 const newTab = { target: "_blank", rel: "noopener noreferrer" };
@@ -97,15 +98,7 @@ export default function Home() {
                 </div>
                 <div>
                   {c.loomId ? (
-                    <div className="aspect-video overflow-hidden rounded-xl border border-slate-200">
-                      <iframe
-                        src={`https://www.loom.com/embed/${c.loomId}`}
-                        title={`Demo video: ${c.title}`}
-                        loading="lazy"
-                        allowFullScreen
-                        className="h-full w-full"
-                      />
-                    </div>
+                    <LoomPlayer id={c.loomId} title={c.title} thumbnail={c.loomThumb} minutes={c.loomMinutes} />
                   ) : c.image ? (
                     <Image
                       src={c.image.src}
@@ -178,8 +171,8 @@ export default function Home() {
         <section id="contact" className="my-12 scroll-mt-20 rounded-2xl bg-slate-900 px-6 py-12 text-white sm:px-12">
           <h2 className="text-2xl font-bold sm:text-3xl">Got a process full of copy-paste?</h2>
           <p className="mt-3 max-w-xl text-slate-300">
-            Tell me what you do by hand today. In a free 20-minute call I'll tell you what can be automated,
-            roughly what it costs, and what I'd leave alone.
+            Tell me what you do by hand today. In a free 20-minute call I&apos;ll tell you what can be automated,
+            roughly what it costs, and what I&apos;d leave alone.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={site.bookingUrl} {...newTab} className={`${button} bg-white text-slate-900 hover:bg-slate-200`}>

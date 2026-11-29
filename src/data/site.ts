@@ -102,6 +102,8 @@ export type CaseStudy = {
   stack: string[];
   link: string;
   loomId?: string;
+  loomThumb?: string;
+  loomMinutes?: number;
   image?: { src: string; width: number; height: number; alt: string };
 };
 
@@ -119,6 +121,8 @@ export const caseStudies: CaseStudy[] = [
     stack: ["n8n", "Gmail", "Telegram", "Google Sheets", "ASP.NET Core"],
     link: caseStudy("docs/case-studies/02-lead-automation.md"),
     loomId: "3dd8788069004ab7909ea9e9407cc0e3",
+    loomThumb: "/work/loom-automation.jpg",
+    loomMinutes: 5,
   },
   {
     id: "api",
@@ -133,6 +137,8 @@ export const caseStudies: CaseStudy[] = [
     stack: [".NET 10", "ASP.NET Core", "EF Core", "PostgreSQL", "Docker", "GitHub Actions"],
     link: caseStudy("docs/case-studies/01-servicedesk-api.md"),
     loomId: "e965400f6e964281bf17b47d6e8a5820",
+    loomThumb: "/work/loom-api.jpg",
+    loomMinutes: 4,
   },
   {
     id: "payments",
@@ -148,6 +154,8 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Razorpay", "Webhooks", "HMAC-SHA256", "PostgreSQL", "Dapper"],
     link: caseStudy("docs/case-studies/03-payment-webhook.md"),
     loomId: "4fb56abe17c74f64b2d7421565192011",
+    loomThumb: "/work/loom-payments.jpg",
+    loomMinutes: 4,
     image: {
       src: "/work/booking-paid.png",
       width: 2490,
@@ -168,6 +176,8 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Microsoft.Extensions.AI", "Gemini", "n8n", "PII masking"],
     link: caseStudy("docs/case-studies/04-ai-lead-triage.md"),
     loomId: "7b8b86872c714b698a29a50ed46adb8f",
+    loomThumb: "/work/loom-ai.jpg",
+    loomMinutes: 3,
     image: {
       src: "/work/hot-lead-alert.png",
       width: 655,
