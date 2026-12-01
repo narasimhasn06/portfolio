@@ -11,7 +11,7 @@ export default function LoomPlayer({ id, title, thumbnail, minutes }: Props) {
 
   if (playing) {
     return (
-      <div className="aspect-video overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
+      <div className="aspect-video overflow-hidden rounded-xl border border-slate-200 bg-slate-900 dark:border-slate-700">
         <iframe
           src={`https://www.loom.com/embed/${id}?autoplay=1`}
           title={`Demo video: ${title}`}
@@ -28,7 +28,7 @@ export default function LoomPlayer({ id, title, thumbnail, minutes }: Props) {
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Play demo video: ${title}`}
-      className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900"
+      className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 dark:border-slate-700"
     >
       {thumbnail && (
         // eslint-disable-next-line @next/next/no-img-element

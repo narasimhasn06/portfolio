@@ -6,6 +6,11 @@ export const site = {
   name: "Narasimha Murthy SN",
   role: "AI Generalist & Automation Developer",
   url: "https://narasimha-automation.vercel.app", // set after Step 7
+  banner: {
+    title: "Forms, CRM, database and AI,",
+    accent: "connected with n8n and .NET.",
+  },
+  photo: "/profile.jpg",
   headline:
     "I help small businesses stop copy-pasting: forms, CRM, database and AI connected with n8n and .NET.",
   offer:
@@ -60,11 +65,21 @@ export const site = {
   },
 };
 
-export type Service = { title: string; pitch: string; examples: string[]; caseId: string };
+export type Accent = "sky" | "violet" | "emerald" | "amber";
+
+export type Service = {
+  title: string;
+  short: string;
+  pitch: string;
+  examples: string[];
+  caseId: string;
+  accent: Accent;
+};
 
 export const services: Service[] = [
   {
     title: "Workflow automation",
+    short: "n8n automation",
     pitch:
       "I connect your forms, email, CRM, spreadsheets and databases with n8n so leads, bookings and reports move automatically, with error alerts so nothing fails silently.",
     examples: [
@@ -73,9 +88,11 @@ export const services: Service[] = [
       "Daily summary report by email",
     ],
     caseId: "automation",
+    accent: "sky",
   },
   {
     title: ".NET development",
+    short: "ASP.NET Core APIs",
     pitch:
       "I build and extend ASP.NET Core Web APIs and internal business apps: clean structure, documented endpoints, authentication, and deployment you can hand to any developer.",
     examples: [
@@ -84,9 +101,11 @@ export const services: Service[] = [
       "Docker deploys with CI on every push",
     ],
     caseId: "api",
+    accent: "violet",
   },
   {
     title: "Database & API work",
+    short: "SQL & integrations",
     pitch:
       "I fix broken integrations, speed up slow SQL queries, and connect your app to services like payment gateways, CRMs and messaging APIs.",
     examples: [
@@ -95,9 +114,11 @@ export const services: Service[] = [
       "Broken integrations found and fixed",
     ],
     caseId: "payments",
+    accent: "emerald",
   },
   {
     title: "AI integration",
+    short: "AI with guardrails",
     pitch:
       "I add one focused AI feature to your existing app, with clear limits on what data the AI can see, a fixed output format, and a fallback when it fails.",
     examples: [
@@ -106,6 +127,7 @@ export const services: Service[] = [
       "Measured accuracy and a human fallback",
     ],
     caseId: "ai",
+    accent: "amber",
   },
 ];
 
