@@ -21,6 +21,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/narasimha-murthy-sn",
   repo,
   apiDocs: "https://servicedesk-api-tpzr.onrender.com/scalar",
+  youtube: "https://www.youtube.com/@narasimha-automation",
+  walkthrough: { youtubeId: "DUWLKxACOVs", thumb: "/work/yt-walkthrough.jpg", minutes: 6 },
   proofPoints: [
     "25 years building business software",
     "Live API with 24 documented endpoints",
@@ -139,9 +141,11 @@ export type CaseStudy = {
   results: { value: string; label: string }[];
   stack: string[];
   link: string;
-  loomId?: string;
-  loomThumb?: string;
-  loomMinutes?: number;
+  youtubeId?: string;
+  videoThumb?: string;
+  videoMinutes?: number;
+  loomId?: string; // recorded live demo, linked under the case study
+  moreVideos?: { label: string; youtubeId: string }[];
   image?: { src: string; width: number; height: number; alt: string };
 };
 
@@ -158,9 +162,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["n8n", "Gmail", "Telegram", "Google Sheets", "ASP.NET Core"],
     link: caseStudy("docs/case-studies/02-lead-automation.md"),
+    youtubeId: "XG9QPA3W_bQ",
+    videoThumb: "/work/yt-automation.jpg",
+    videoMinutes: 3,
     loomId: "3dd8788069004ab7909ea9e9407cc0e3",
-    loomThumb: "/work/loom-automation.jpg",
-    loomMinutes: 5,
   },
   {
     id: "api",
@@ -174,9 +179,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: [".NET 10", "ASP.NET Core", "EF Core", "PostgreSQL", "Docker", "GitHub Actions"],
     link: caseStudy("docs/case-studies/01-servicedesk-api.md"),
+    youtubeId: "DUWLKxACOVs",
+    videoThumb: "/work/yt-walkthrough.jpg",
+    videoMinutes: 6,
     loomId: "e965400f6e964281bf17b47d6e8a5820",
-    loomThumb: "/work/loom-api.jpg",
-    loomMinutes: 4,
   },
   {
     id: "payments",
@@ -191,9 +197,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["Razorpay", "Webhooks", "HMAC-SHA256", "PostgreSQL", "Dapper"],
     link: caseStudy("docs/case-studies/03-payment-webhook.md"),
+    youtubeId: "qS0GRJHTNQM",
+    videoThumb: "/work/yt-payments.jpg",
+    videoMinutes: 3,
     loomId: "4fb56abe17c74f64b2d7421565192011",
-    loomThumb: "/work/loom-payments.jpg",
-    loomMinutes: 4,
+    moreVideos: [{ label: "SQL tuning video (3 min)", youtubeId: "GZ09noZFDWU" }],
     image: {
       src: "/work/booking-paid.png",
       width: 2490,
@@ -213,9 +221,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["Microsoft.Extensions.AI", "Gemini", "n8n", "PII masking"],
     link: caseStudy("docs/case-studies/04-ai-lead-triage.md"),
+    youtubeId: "97fQ33Jr8lo",
+    videoThumb: "/work/yt-ai.jpg",
+    videoMinutes: 3,
     loomId: "7b8b86872c714b698a29a50ed46adb8f",
-    loomThumb: "/work/loom-ai.jpg",
-    loomMinutes: 3,
     image: {
       src: "/work/hot-lead-alert.png",
       width: 655,

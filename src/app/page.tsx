@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site, services, caseStudies, type Accent } from "@/data/site";
-import LoomPlayer from "@/components/LoomPlayer";
+import VideoPlayer from "@/components/VideoPlayer";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const newTab = { target: "_blank", rel: "noopener noreferrer" };
@@ -240,10 +240,24 @@ export default function Home() {
                       <a href={c.link} {...newTab} className={`mt-6 inline-block text-sm font-semibold hover:underline ${a.text}`}>
                         Read the full case study on GitHub →
                       </a>
+                      {(c.loomId || c.moreVideos) && (
+                        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+                          {c.moreVideos?.map((v) => (
+                            <a key={v.youtubeId} href={`https://youtu.be/${v.youtubeId}`} {...newTab} className="hover:underline">
+                              ▶ {v.label}
+                            </a>
+                          ))}
+                          {c.loomId && (
+                            <a href={`https://www.loom.com/share/${c.loomId}`} {...newTab} className="hover:underline">
+                              ▶ Live demo recording (Loom)
+                            </a>
+                          )}
+                        </p>
+                      )}
                     </div>
                     <div className={i % 2 === 1 ? "lg:order-1" : ""}>
-                      {c.loomId ? (
-                        <LoomPlayer id={c.loomId} title={c.title} thumbnail={c.loomThumb} minutes={c.loomMinutes} />
+                      {c.youtubeId ? (
+                        <VideoPlayer youtubeId={c.youtubeId} title={c.title} thumbnail={c.videoThumb} minutes={c.videoMinutes} />
                       ) : c.image ? (
                         <Image
                           src={c.image.src}
@@ -289,6 +303,10 @@ export default function Home() {
                 Live API docs
               </a>
               {" (free plan: the first load can take up to a minute)"}
+              {" · "}
+              <a href={`https://youtu.be/${site.walkthrough.youtubeId}`} {...newTab} className="font-semibold text-sky-600 hover:underline dark:text-sky-400">
+                Full walkthrough video ({site.walkthrough.minutes} min)
+              </a>
             </p>
           </div>
         </section>
@@ -395,6 +413,7 @@ export default function Home() {
           <div className="flex gap-5 font-medium">
             <a href={site.linkedin} {...newTab} className="hover:text-slate-900 dark:hover:text-white">LinkedIn</a>
             <a href={site.github} {...newTab} className="hover:text-slate-900 dark:hover:text-white">GitHub</a>
+            <a href={site.youtube} {...newTab} className="hover:text-slate-900 dark:hover:text-white">YouTube</a>
             <a href={`mailto:${site.email}`} className="hover:text-slate-900 dark:hover:text-white">Email</a>
           </div>
         </div>
