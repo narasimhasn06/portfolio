@@ -2,6 +2,7 @@ import Image from "next/image";
 import { site, services, caseStudies, type Accent } from "@/data/site";
 import VideoPlayer from "@/components/VideoPlayer";
 import ThemeToggle from "@/components/ThemeToggle";
+import ArchitectureTabs from "@/components/ArchitectureTabs";
 
 const newTab = { target: "_blank", rel: "noopener noreferrer" };
 const wrap = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -43,7 +44,7 @@ const stats = [
   { value: "25 yrs", label: "building business software" },
   { value: "24", label: "documented API endpoints, live" },
   { value: "47", label: "automated tests on every push" },
-  { value: "4", label: "case studies with measured results" },
+  { value: "5", label: "case studies with measured results" },
 ];
 
 function SectionTitle({ kicker, title, intro }: { kicker: string; title: string; intro?: string }) {
@@ -197,7 +198,7 @@ export default function Home() {
             <SectionTitle
               kicker="Case studies"
               title="Real results from a working system"
-              intro="All four come from ServiceDesk, a working demo for a fictional coaching business. Every number comes from the live demo or its tests."
+              intro="The first is ClaimsDesk, an AI claims-document app with fake data. The other four come from ServiceDesk, a working demo for a fictional coaching business. Every number comes from a live demo or its tests."
             />
             <div className="mt-14 space-y-12 lg:space-y-20">
               {caseStudies.map((c, i) => {
@@ -240,14 +241,19 @@ export default function Home() {
                       <a href={c.link} {...newTab} className={`mt-6 inline-block text-sm font-semibold hover:underline ${a.text}`}>
                         Read the full case study on GitHub →
                       </a>
-                      {(c.loomId || c.moreVideos) && (
+                      {(c.loomId || c.moreVideos || c.moreLooms) && (
                         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
                           {c.moreVideos?.map((v) => (
                             <a key={v.youtubeId} href={`https://youtu.be/${v.youtubeId}`} {...newTab} className="hover:underline">
                               ▶ {v.label}
                             </a>
                           ))}
-                          {c.loomId && (
+                          {c.moreLooms?.map((v) => (
+                            <a key={v.loomId} href={`https://www.loom.com/share/${v.loomId}`} {...newTab} className="hover:underline">
+                              ▶ {v.label}
+                            </a>
+                          ))}
+                          {c.loomId && !c.embedLoom && (
                             <a href={`https://www.loom.com/share/${c.loomId}`} {...newTab} className="hover:underline">
                               ▶ Live demo recording (Loom)
                             </a>
@@ -256,8 +262,14 @@ export default function Home() {
                       )}
                     </div>
                     <div className={i % 2 === 1 ? "lg:order-1" : ""}>
-                      {c.youtubeId ? (
-                        <VideoPlayer youtubeId={c.youtubeId} title={c.title} thumbnail={c.videoThumb} minutes={c.videoMinutes} />
+                      {c.youtubeId || (c.embedLoom && c.loomId) ? (
+                        <VideoPlayer
+                          youtubeId={c.youtubeId}
+                          loomId={c.youtubeId ? undefined : c.loomId}
+                          title={c.title}
+                          thumbnail={c.videoThumb}
+                          minutes={c.videoMinutes}
+                        />
                       ) : c.image ? (
                         <Image
                           src={c.image.src}
@@ -282,32 +294,9 @@ export default function Home() {
             <SectionTitle
               kicker="Architecture"
               title="How the pieces connect"
-              intro="One enquiry passes through all four services: n8n receives it, the .NET API stores it, AI triages it, and Razorpay confirms the payment."
+              intro="Pick a project to see how its pieces connect."
             />
-            <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-slate-700">
-              <Image
-                src="/architecture.svg"
-                alt="Website form to n8n, n8n to the ServiceDesk API, the API to PostgreSQL, AI triage and Razorpay webhooks; n8n sends email and Telegram alerts and updates a Google Sheets CRM"
-                width={960}
-                height={400}
-                unoptimized
-                className="mx-auto w-full min-w-[720px] max-w-5xl"
-              />
-            </div>
-            <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">
-              <a href={site.repo} {...newTab} className="font-semibold text-sky-600 hover:underline dark:text-sky-400">
-                Code on GitHub
-              </a>
-              {" · "}
-              <a href={site.apiDocs} {...newTab} className="font-semibold text-sky-600 hover:underline dark:text-sky-400">
-                Live API docs
-              </a>
-              {" (free plan: the first load can take up to a minute)"}
-              {" · "}
-              <a href={`https://youtu.be/${site.walkthrough.youtubeId}`} {...newTab} className="font-semibold text-sky-600 hover:underline dark:text-sky-400">
-                Full walkthrough video ({site.walkthrough.minutes} min)
-              </a>
-            </p>
+            <ArchitectureTabs />
           </div>
         </section>
 

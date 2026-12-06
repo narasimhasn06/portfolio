@@ -2,18 +2,22 @@
 
 import { useState } from "react";
 
-type Props = { youtubeId: string; title: string; thumbnail?: string; minutes?: number };
+type Props = { youtubeId?: string; loomId?: string; title: string; thumbnail?: string; minutes?: number };
 
 // Shows a still thumbnail with a play button; the YouTube player only loads after a click.
 // Keeps the page fast and cookie-free (youtube-nocookie.com, no scripts until the visitor wants the video).
-export default function VideoPlayer({ youtubeId, title, thumbnail, minutes }: Props) {
+export default function VideoPlayer({ youtubeId, loomId, title, thumbnail, minutes }: Props) {
   const [playing, setPlaying] = useState(false);
 
   if (playing) {
     return (
       <div className="aspect-video overflow-hidden rounded-xl border border-slate-200 bg-slate-900 dark:border-slate-700">
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&cc_load_policy=1`}
+          src={
+            loomId
+              ? `https://www.loom.com/embed/${loomId}?autoplay=1&hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true`
+              : `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&cc_load_policy=1`
+          }
           title={`Video: ${title}`}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
@@ -32,7 +36,7 @@ export default function VideoPlayer({ youtubeId, title, thumbnail, minutes }: Pr
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={thumbnail ?? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+        src={thumbnail ?? (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : undefined)}
         alt=""
         loading="lazy"
         className="h-full w-full object-cover opacity-90 transition group-hover:opacity-100"

@@ -27,7 +27,7 @@ export const site = {
     "25 years building business software",
     "Live API with 24 documented endpoints",
     "47 automated tests on every push",
-    "4 case studies with measured results",
+    "5 case studies with measured results",
   ],
   principles: [
     {
@@ -145,11 +145,35 @@ export type CaseStudy = {
   videoThumb?: string;
   videoMinutes?: number;
   loomId?: string; // recorded live demo, linked under the case study
+  embedLoom?: boolean; // play the Loom in the card (when there is no YouTube video)
+  moreLooms?: { label: string; loomId: string }[];
   moreVideos?: { label: string; youtubeId: string }[];
   image?: { src: string; width: number; height: number; alt: string };
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    id: "claims",
+    service: "AI integration",
+    title: "AI reads claims documents, people approve the doubtful ones",
+    problem:
+      "Billing teams retype claim details from EOB paperwork by hand, and one wrong digit costs money.",
+    results: [
+      { value: "180/180", label: "fields correct on 15 generated test documents" },
+      { value: "15/15", label: "documents routed correctly (3 sent to review on purpose)" },
+      { value: "~6 s", label: "from upload to saved claim on the live site" },
+    ],
+    stack: ["ASP.NET Core", "React", "PostgreSQL", "Gemini", "Docker", "GitHub Actions"],
+    link: "https://github.com/narasimhasn06/claimsdesk/blob/main/docs/case-studies/05-claimsdesk.md",
+    videoThumb: "/work/yt-claimsdesk.jpg",
+    videoMinutes: 4,
+    youtubeId: "K-hq3Y8hV0U",
+    moreLooms: [
+      { label: "Loom 1: upload and review", loomId: "2d36dfd02e91444d8430498a262521f0" },
+      { label: "Loom 2: dashboard, alerts and audit trail", loomId: "204dba1d133e4189ad4167ea0ed00948" },
+      { label: "Loom 3: architecture and results", loomId: "7fc140f7249b4d2287b93c5c0f0a4ab6" },
+    ],
+  },
   {
     id: "automation",
     service: "Workflow automation",
