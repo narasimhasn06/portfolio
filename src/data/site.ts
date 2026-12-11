@@ -155,19 +155,20 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "claims",
     service: "AI integration",
-    title: "AI reads claims documents, people approve the doubtful ones",
+    title: "AI reads claims documents, then patients get a text and pay online",
     problem:
-      "Billing teams retype claim details from EOB paperwork by hand, and one wrong digit costs money.",
+      "Billing teams retype claim details from EOB paperwork by hand, then chase patients for balances by phone. Phase 2 adds patient SMS/WhatsApp, Razorpay payments, an AI assistant for staff, PDF/Excel reports, and three databases.",
     results: [
       { value: "180/180", label: "fields correct on 15 generated test documents" },
-      { value: "15/15", label: "documents routed correctly (3 sent to review on purpose)" },
-      { value: "~6 s", label: "from upload to saved claim on the live site" },
+      { value: "15/15", label: "AI assistant answers cited or refused correctly" },
+      { value: "248 + 5", label: "unit and end-to-end tests in CI on every push" },
     ],
-    stack: ["ASP.NET Core", "React", "PostgreSQL", "Gemini", "Docker", "GitHub Actions"],
+    stack: ["ASP.NET Core", "React", "PostgreSQL", "SQL Server", "MySQL", "Gemini", "Twilio", "Razorpay", "Playwright", "GitHub Actions"],
     link: "https://github.com/narasimhasn06/claimsdesk/blob/main/docs/case-studies/05-claimsdesk.md",
-    videoThumb: "/work/yt-claimsdesk.jpg",
+    videoThumb: "/work/yt-claimsdesk-phase2.jpg",
     videoMinutes: 4,
-    youtubeId: "K-hq3Y8hV0U",
+    youtubeId: "Zo57JuzoX4Q",
+    moreVideos: [{ label: "Phase 1 walkthrough (4 min)", youtubeId: "K-hq3Y8hV0U" }],
     moreLooms: [
       { label: "Loom 1: upload and review", loomId: "2d36dfd02e91444d8430498a262521f0" },
       { label: "Loom 2: dashboard, alerts and audit trail", loomId: "204dba1d133e4189ad4167ea0ed00948" },

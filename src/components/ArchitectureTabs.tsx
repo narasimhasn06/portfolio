@@ -22,16 +22,16 @@ const tabs: Tab[] = [
     id: "claimsdesk",
     label: "ClaimsDesk",
     intro:
-      "An uploaded document goes through the gateway to the Documents and AI service, which asks the AI to read it. Plain code checks the result before the Claims service saves it. Doubtful ones wait for a person, and the Notifications service sends alerts.",
+      "An uploaded document goes through the gateway to the Documents and AI service, which asks the AI to read it. Plain code checks the result before the Claims service saves it. In Phase 2, the Payments service takes Razorpay payments through a signed webhook, the Notifications service texts patients through Twilio, and the staff assistant answers billing questions from read-only lookups.",
     image: {
       src: "/architecture-claimsdesk.svg",
-      alt: "Web app to a gateway; the gateway routes to the Claims service, the Documents and AI service and the Notifications service; the Documents and AI service calls the AI model; all services use one PostgreSQL database with a schema per service",
+      alt: "Browser to the web app on Vercel to a gateway on Render; the gateway routes to Documents and AI, Claims, Payments and Notifications; Documents and AI calls Gemini, Payments uses Razorpay, Notifications uses Twilio, Brevo and Slack; all services use one Postgres database with a schema per service; GitHub Actions tests on three databases and deploys",
     },
     links: [
       { label: "Code on GitHub", href: claimsRepo },
       { label: "Live demo (read-only)", href: "https://claimsdesk-iota.vercel.app" },
       { label: "Full diagram with hosting and deploys", href: `${claimsRepo}/blob/main/docs/architecture.svg` },
-      { label: "Walkthrough 3 of 3: architecture and results", href: "https://www.loom.com/share/7fc140f7249b4d2287b93c5c0f0a4ab6" },
+      { label: "Phase 2 walkthrough video", href: "https://youtu.be/Zo57JuzoX4Q" },
     ],
   },
   {
@@ -85,7 +85,7 @@ export default function ArchitectureTabs() {
           width={960}
           height={400}
           unoptimized
-          className="mx-auto w-full min-w-[720px] max-w-5xl"
+          className="mx-auto h-auto w-full min-w-[720px] max-w-5xl"
         />
       </div>
 
