@@ -5,7 +5,7 @@ const caseStudy = (file: string) => `${repo}/blob/main/${file}`;
 export const site = {
   name: "Narasimha Murthy SN",
   role: "AI Generalist & Automation Developer",
-  url: "https://narasimha-automation.vercel.app", // set after Step 7
+  url: "https://narasimhasn.com",
   banner: {
     title: "Forms, CRM, database and AI,",
     accent: "connected with n8n and .NET.",
@@ -16,11 +16,11 @@ export const site = {
   offer:
     "For 25 years I've built the software behind business workflows. Today I connect your tools with n8n, build the APIs behind them in .NET, and add AI only where it saves real time, with clear limits on what data it sees.",
   bookingUrl: "https://cal.com/narasimha-murthy-sn/intro-call",
-  email: "narasimha.automation@outlook.com",
+  email: "hello@narasimhasn.com",
   github: "https://github.com/narasimhasn06",
   linkedin: "https://www.linkedin.com/in/narasimha-murthy-sn",
   repo,
-  apiDocs: "https://servicedesk-api-tpzr.onrender.com/scalar",
+  apiDocs: "https://servicedesk.narasimhasn.com/scalar",
   youtube: "https://www.youtube.com/@narasimha-automation",
   walkthrough: { youtubeId: "DUWLKxACOVs", thumb: "/work/yt-walkthrough.jpg", minutes: 6 },
   proofPoints: [

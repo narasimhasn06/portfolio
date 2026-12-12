@@ -1,6 +1,6 @@
 # Portfolio: Narasimha Murthy SN
 
-**Live:** https://narasimha-automation.vercel.app
+**Live:** https://narasimhasn.com
 
 One page that shows my four freelance services (workflow automation, .NET development,
 database & API work, AI integration), each backed by a case study from

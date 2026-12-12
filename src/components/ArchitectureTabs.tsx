@@ -29,7 +29,7 @@ const tabs: Tab[] = [
     },
     links: [
       { label: "Code on GitHub", href: claimsRepo },
-      { label: "Live demo (read-only)", href: "https://claimsdesk-iota.vercel.app" },
+      { label: "Live demo (read-only)", href: "https://claimsdesk.narasimhasn.com" },
       { label: "Full diagram with hosting and deploys", href: `${claimsRepo}/blob/main/docs/architecture.svg` },
       { label: "Phase 2 walkthrough video", href: "https://youtu.be/Zo57JuzoX4Q" },
     ],
